@@ -1,5 +1,5 @@
 <p align="left">
-  <a href="DISTROLIST.md">ID</a> |
+  <strong>ID</strong> |
   <a href="DISTROLIST_EN.md">EN</a>
 </p>
 
