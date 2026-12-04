@@ -461,6 +461,10 @@ Pastikan tidak ada proses yang masih menggunakan direktori rootfs. Periksa dafta
 - Launcher hanya mengelola mount point yang didefinisikan di dalam script.
 - Selalu keluar dari CHROOT sebelum menjalankan launcher stop.
 
+## BUAT PROMPT
+
+WEB: [`BUAT PROMPT CUSTOM`](https://faaramadhann.github.io/CHROOT-on-ANDROID/index.html)
+
 ## DISTROLIST
 
 Lihat File [`DISTROLIST`](DISTROLIST).
