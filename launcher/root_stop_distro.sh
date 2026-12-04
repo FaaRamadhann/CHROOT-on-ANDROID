@@ -39,6 +39,10 @@ if [ ! -d "$ROOTFSPATH" ]; then
     exit 1
 fi
 
+# ============================================================
+# UNMOUNTING
+# ============================================================
+
 echo "[INFO] Unmounting $ROOTFSNAME..."
 
 unmount_path() {
