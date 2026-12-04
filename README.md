@@ -5,28 +5,28 @@
 
 # Native Linux CHROOT on Android
 
-Panduan untuk menyiapkan dan menjalankan userspace Linux di Android menggunakan **CHROOT** dan kernel Android yang sedang berjalan.
+Panduan instalasi dan penggunaan Linux userspace di Android menggunakan **CHROOT** dan kernel Android yang sedang berjalan.
 
-CHROOT menjalankan program Linux di dalam direktori rootfs terpisah. CHROOT tidak menjalankan kernel Linux baru, virtual machine, atau sistem operasi yang sepenuhnya terisolasi.
+CHROOT menjalankan program Linux dari direktori root filesystem (rootfs) terpisah. CHROOT **bukan** virtual machine dan tidak menjalankan kernel Linux baru.
 
 Repository ini menyediakan dua metode launcher:
 
-| Metode | Launcher start | Launcher stop | Lingkungan |
+| Metode | Start launcher | Stop launcher | Environment |
 |---|---|---|---|
-| Native `su` | `root_start_distro.sh` | `root_stop_distro.sh` | Shell Android atau Termux, native `su`, dan BusyBox |
-| Termux + `tsu` | `tsu_start_distro.sh` | `tsu_stop_distro.sh` | Bash Termux, `tsu`, dan BusyBox Termux |
+| Native `su` | `root_start_distro.sh` | `root_stop_distro.sh` | Android shell atau Termux, native `su`, dan BusyBox |
+| Termux + `tsu` | `tsu_start_distro.sh` | `tsu_stop_distro.sh` | Termux Bash, `tsu`, dan Termux BusyBox |
 
-Pilih metode sesuai lingkungan yang digunakan. Jangan mencampur konfigurasi path dari kedua metode.
+Pilih satu metode berdasarkan environment yang digunakan. Kedua metode memiliki konfigurasi path dan interpreter yang berbeda. **Jangan mencampur launcher atau konfigurasi dari kedua metode.**
 
 ## Persyaratan
 
 - Perangkat Android dengan akses root.
-- Rootfs Linux yang kompatibel dengan arsitektur perangkat.
-- Native `su` yang berfungsi untuk metode Native `su`.
-- BusyBox dengan applet `mount`, `umount`, dan `chroot`.
-- Untuk metode Termux + `tsu`: Termux, `tsu`, dan BusyBox Termux.
-- Ruang penyimpanan yang cukup untuk rootfs dan paket Linux.
+- Rootfs Linux yang sesuai dengan arsitektur dan ABI perangkat.
+- BusyBox dengan applet `mount`, `umount`, `chroot`, dan `grep`.
 - Rootfs menyediakan Bash di `/bin/bash`.
+- Ruang penyimpanan yang cukup untuk rootfs dan paket Linux.
+- Untuk metode Native `su`: executable native `su` Android.
+- Untuk metode Termux + `tsu`: Termux, `tsu`, dan BusyBox Termux.
 
 Periksa arsitektur perangkat:
 
@@ -34,44 +34,54 @@ Periksa arsitektur perangkat:
 uname -m
 ```
 
-Pastikan rootfs yang digunakan kompatibel dengan arsitektur dan ABI perangkat.
+Pastikan arsitektur rootfs sesuai dengan hasil pemeriksaan perangkat.
 
-## Menyiapkan Rootfs
+## 1. Menyiapkan Direktori Rootfs
 
-Buat direktori untuk menyimpan rootfs. Contoh berikut menggunakan Debian di direktori home Termux:
+Buat direktori untuk rootfs. Contoh berikut menggunakan Debian:
 
 ```sh
-mkdir -p "$HOME/debian"
+mkdir -p /data/local/chroot-distro/debian
 ```
 
-Unduh rootfs dari sumber resmi distribusi atau penyedia rootfs tepercaya. Ganti URL contoh berikut dengan URL arsip rootfs yang benar:
+Gunakan lokasi yang dapat diakses oleh launcher yang dipilih. Untuk metode Termux + `tsu`, rootfs juga dapat ditempatkan di direktori home Termux.
+
+## 2. Mengunduh dan Mengekstrak Rootfs
+
+Unduh rootfs dari sumber distribusi atau penyedia rootfs tepercaya. Pilih image yang sesuai dengan arsitektur perangkat.
+
+Contoh:
 
 ```sh
 wget -c "ROOTFS_DOWNLOAD_URL" -O debian-rootfs.tar.xz
 ```
 
-Ekstrak arsip dengan mempertahankan numeric ownership:
+Ganti `ROOTFS_DOWNLOAD_URL` dengan URL arsip rootfs yang benar.
+
+Ekstrak ke direktori rootfs:
 
 ```sh
-tar -xpf debian-rootfs.tar.xz \
+tar xpvf debian-rootfs.tar.xz \
     --numeric-owner \
-    -C "$HOME/debian"
+    -C /data/local/chroot-distro/debian
 ```
 
-Periksa struktur rootfs dan pastikan direktori seperti `bin`, `etc`, `usr`, dan `var` tersedia:
+Pastikan struktur rootfs tersedia:
 
 ```sh
-ls "$HOME/debian"
-ls -l "$HOME/debian/bin/bash"
+ls /data/local/chroot-distro/debian
+ls -l /data/local/chroot-distro/debian/bin/bash
 ```
 
-Jangan mengekstrak rootfs ke direktori yang sama dengan file arsip.
+Direktori seperti `bin`, `etc`, `usr`, dan `var` seharusnya tersedia. Jangan mengekstrak arsip ke dalam direktori yang sama dengan file arsip.
 
-## Metode A — Native `su`
+## 3. Memilih Metode Launcher
 
-Gunakan metode ini jika ingin menjalankan launcher melalui native Android `su`. Script menggunakan interpreter `/system/bin/sh`, sehingga tidak bergantung pada Bash Termux. Path `SU` dan `BB` harus menunjuk ke executable yang dapat diakses dari shell yang digunakan.
+### Metode A — Native `su`
 
-### Unduh launcher
+Gunakan metode ini jika ingin menjalankan CHROOT melalui native Android `su`. Launcher menggunakan `/system/bin/sh` dan BusyBox yang dikonfigurasi. Metode ini dapat dijalankan dari Android shell atau Termux, selama path native `su`, BusyBox, dan rootfs dapat diakses dari shell tersebut.
+
+#### Unduh launcher
 
 ```sh
 wget -O root_start_distro.sh \
@@ -87,27 +97,27 @@ Berikan izin eksekusi:
 chmod +x root_start_distro.sh root_stop_distro.sh
 ```
 
-### Konfigurasi launcher
+#### Konfigurasi launcher
 
 Edit bagian konfigurasi pada **kedua file** (`root_start_distro.sh` dan `root_stop_distro.sh`):
 
 ```sh
 ROOTFSNAME="debian"
-ROOTFSPATH="/path/to/debian"
+ROOTFSPATH="/data/local/chroot-distro/debian"
 SU="/path/to/native/su"
 BB="/path/to/busybox"
 ```
 
-Sesuaikan nilai berikut:
+Sesuaikan nilainya:
 
 - `ROOTFSNAME`: nama distribusi untuk pesan status.
-- `ROOTFSPATH`: lokasi direktori rootfs.
+- `ROOTFSPATH`: path absolut direktori rootfs.
 - `SU`: path executable native `su` Android.
-- `BB`: path executable BusyBox.
+- `BB`: path executable BusyBox yang menyediakan applet yang dibutuhkan.
 
-Pastikan `SU` dan `BB` menunjuk ke file executable yang benar. Launcher memvalidasi path tersebut sebelum melanjutkan.
+Pastikan path `SU` dan `BB` benar serta dapat dieksekusi. Jangan menggunakan path BusyBox Termux jika launcher dijalankan dari environment yang tidak dapat mengaksesnya.
 
-### Jalankan CHROOT
+#### Jalankan CHROOT
 
 Masuk sebagai `root`:
 
@@ -115,33 +125,33 @@ Masuk sebagai `root`:
 ./root_start_distro.sh
 ```
 
-Masuk menggunakan akun Linux yang sudah dibuat di rootfs:
+Masuk menggunakan akun Linux yang sudah dibuat di dalam rootfs:
 
 ```sh
 ./root_start_distro.sh custom-user
 ```
 
-Jika dijalankan dari shell non-root, launcher meminta akses root melalui executable `SU` yang dikonfigurasi.
+Jika launcher dijalankan dari shell non-root, launcher akan meminta akses root melalui executable `SU` yang dikonfigurasi.
 
-### Hentikan CHROOT
+#### Hentikan CHROOT
 
-Keluar dari lingkungan Linux:
+Keluar dari shell Linux:
 
 ```sh
 exit
 ```
 
-Setelah kembali ke shell Android atau Termux, jalankan:
+Setelah kembali ke Android shell atau Termux, jalankan:
 
 ```sh
 ./root_stop_distro.sh
 ```
 
-## Metode B — Termux + `tsu`
+### Metode B — Termux + `tsu`
 
-Gunakan metode ini jika rootfs dan launcher dikelola dari Termux. Launcher `tsu_start_distro.sh` menggunakan Bash Termux dan mengharuskan proses sudah memiliki UID 0 sebelum dijalankan.
+Gunakan metode ini jika ingin mengelola CHROOT sepenuhnya dari Termux. Launcher menggunakan Bash Termux dan BusyBox Termux.
 
-### Pasang dependensi
+#### Instal dependensi
 
 Di Termux:
 
@@ -150,7 +160,7 @@ pkg update
 pkg install tsu busybox wget
 ```
 
-### Unduh launcher
+#### Unduh launcher
 
 ```sh
 wget -O tsu_start_distro.sh \
@@ -166,7 +176,7 @@ Berikan izin eksekusi:
 chmod +x tsu_start_distro.sh tsu_stop_distro.sh
 ```
 
-### Konfigurasi launcher
+#### Konfigurasi launcher
 
 Edit bagian konfigurasi pada **kedua file** (`tsu_start_distro.sh` dan `tsu_stop_distro.sh`):
 
@@ -179,16 +189,16 @@ BB="/data/data/com.termux/files/usr/bin/busybox"
 Sesuaikan:
 
 - `ROOTFSNAME`: nama distribusi.
-- `ROOTFSPATH`: lokasi rootfs yang sebenarnya.
+- `ROOTFSPATH`: path absolut rootfs.
 - `BB`: path BusyBox Termux.
 
-Periksa lokasi BusyBox:
+Periksa path BusyBox Termux:
 
 ```sh
 ls -l "$PREFIX/bin/busybox"
 ```
 
-### Jalankan CHROOT
+#### Jalankan CHROOT
 
 Masuk ke root shell Termux:
 
@@ -196,23 +206,23 @@ Masuk ke root shell Termux:
 tsu
 ```
 
-Masuk sebagai `root`:
+Kemudian jalankan sebagai root:
 
 ```sh
 ./tsu_start_distro.sh
 ```
 
-Masuk menggunakan akun Linux yang sudah dibuat:
+Untuk masuk menggunakan akun Linux yang sudah dibuat:
 
 ```sh
 ./tsu_start_distro.sh custom-user
 ```
 
-Jika launcher dijalankan tanpa UID 0, launcher akan menampilkan instruksi untuk menjalankan `tsu`. Jalankan `tsu`, kemudian ulangi perintah start.
+Launcher start Termux memerlukan UID 0. Jika belum berada di root shell, jalankan `tsu` terlebih dahulu.
 
-### Hentikan CHROOT
+#### Hentikan CHROOT
 
-Keluar dari lingkungan Linux:
+Keluar dari shell Linux:
 
 ```sh
 exit
@@ -224,11 +234,11 @@ Setelah kembali ke Termux, jalankan:
 ./tsu_stop_distro.sh
 ```
 
-Launcher stop akan meminta akses root melalui `su` jika belum dijalankan sebagai root.
+Launcher stop akan meminta akses root melalui `su` jika belum berjalan sebagai root.
 
-## Menggunakan Akun Linux
+## 4. Menggunakan Akun Linux
 
-Kedua launcher `start` menerima satu argumen username:
+Kedua launcher start mendukung argumen username:
 
 ```sh
 ./root_start_distro.sh custom-user
@@ -242,16 +252,9 @@ atau:
 
 Tanpa argumen, launcher masuk sebagai `root`.
 
-Dengan argumen username, launcher:
+Untuk login menggunakan user non-root, akun harus sudah tersedia di `/etc/passwd` rootfs. Launcher akan memeriksa akun, login shell, dan keberadaan `su` di `/bin/su` atau `/usr/bin/su` dalam rootfs.
 
-1. Memvalidasi format username.
-2. Memeriksa akun pada `/etc/passwd` di rootfs.
-3. Membaca login shell yang terdaftar untuk akun tersebut.
-4. Memastikan login shell tersedia dan executable.
-5. Memastikan `su` tersedia di `/bin/su` atau `/usr/bin/su` di dalam rootfs.
-6. Menjalankan `su -l USER` dari dalam rootfs.
-
-Akun harus sudah dibuat sebelum digunakan. Contoh pada Debian:
+Contoh membuat user di Debian:
 
 ```sh
 useradd -m -s /bin/bash custom-user
@@ -264,11 +267,11 @@ Periksa akun:
 getent passwd custom-user
 ```
 
-Pastikan login shell akun menunjuk ke file executable yang tersedia di rootfs. Launcher tidak membuat akun secara otomatis dan tidak mengubah `/etc/passwd`.
+Pastikan login shell user tersedia dan executable. Launcher tidak membuat akun secara otomatis.
 
-## Konfigurasi Jaringan
+## 5. Konfigurasi Network dan Hosts
 
-CHROOT menggunakan jaringan dan kernel Android yang sedang berjalan. Jika resolusi DNS belum berfungsi, periksa `/etc/resolv.conf` di dalam rootfs.
+CHROOT menggunakan network stack dan kernel Android host. Jika DNS belum berfungsi, periksa `/etc/resolv.conf` di dalam rootfs.
 
 Contoh konfigurasi DNS:
 
@@ -276,57 +279,129 @@ Contoh konfigurasi DNS:
 printf 'nameserver 1.1.1.1\n' > /etc/resolv.conf
 ```
 
-Sesuaikan alamat DNS dengan resolver yang ingin digunakan. Periksa juga `/etc/hosts` dan pastikan terdapat entri localhost:
+Pastikan `/etc/hosts` memiliki entri localhost:
 
 ```text
 127.0.0.1 localhost
 ```
 
-Uji koneksi jika utilitas yang diperlukan tersedia:
+Uji koneksi jika utilitas tersedia:
 
 ```sh
 ping -c 3 1.1.1.1
 ping -c 3 deb.debian.org
 ```
 
-Kegagalan `ping` tidak selalu berarti seluruh koneksi jaringan gagal. Pembatasan permission atau kemampuan jaringan Android dapat memengaruhi utilitas tersebut.
+Kegagalan `ping` tidak selalu berarti seluruh koneksi jaringan gagal. Permission dan kemampuan jaringan Android dapat memengaruhi utilitas tersebut.
 
-## Menghentikan CHROOT
+## 6. Android Groups
 
-Pastikan proses yang berjalan di dalam CHROOT sudah dihentikan dan keluar dari shell CHROOT sebelum menjalankan launcher stop.
+Beberapa aplikasi dan operasi jaringan di userspace Linux dapat memerlukan Android-related groups. Kebutuhan dan GID dapat berbeda berdasarkan perangkat serta distribusi.
 
-Launcher stop melepas mount yang dibuat oleh launcher, dengan urutan child mount lebih dahulu:
+Periksa grup yang tersedia sebelum menambahkan grup:
+
+```sh
+getent group
+```
+
+Contoh grup yang umum ditemukan pada Android:
+
+```sh
+groupadd -g 3003 aid_inet
+groupadd -g 3004 aid_net_raw
+```
+
+Jangan membuat grup duplikat atau menggunakan GID yang sudah dipakai. Tambahkan grup ke akun hanya jika memang diperlukan oleh konfigurasi aplikasi.
+
+## 7. Memperbarui dan Menginstal Package
+
+Untuk distribusi berbasis Debian:
+
+```sh
+apt update
+apt upgrade
+```
+
+Contoh instalasi utilitas:
+
+```sh
+apt install nano vim git sudo net-tools
+```
+
+Ketersediaan paket bergantung pada distribusi dan repository yang digunakan.
+
+## 8. Membuat User dan Mengatur Sudo
+
+Buat user jika belum tersedia:
+
+```sh
+useradd -m -s /bin/bash custom-user
+passwd custom-user
+```
+
+Jika ingin memberikan akses sudo, buka konfigurasi dengan:
+
+```sh
+visudo
+```
+
+Tambahkan aturan sesuai kebijakan sistem:
+
+```sudoers
+custom-user ALL=(ALL:ALL) ALL
+```
+
+Alternatif menggunakan file terpisah:
+
+```sh
+visudo -f /etc/sudoers.d/custom-user
+```
+
+Pastikan file sudoers memiliki permission yang sesuai. Jangan mengedit sudoers tanpa validasi `visudo`.
+
+## 9. Menghentikan CHROOT
+
+Urutan penggunaan yang disarankan:
+
+1. Hentikan proses Linux yang masih berjalan di dalam CHROOT.
+2. Keluar dari shell CHROOT dengan `exit`.
+3. Jalankan launcher stop sesuai metode yang digunakan.
+
+| Metode | Perintah stop |
+|---|---|
+| Native `su` | `./root_stop_distro.sh` |
+| Termux + `tsu` | `./tsu_stop_distro.sh` |
+
+Launcher stop melepas mount yang dibuat oleh launcher, dengan child mount dilepas lebih dahulu:
 
 1. `dev/shm`
 2. `dev/pts`
-3. `sdcard` jika tersedia dan ter-mount
+3. `sdcard` jika ter-mount
 4. `proc`
 5. `sys`
 6. `dev`
 
-Launcher saat ini **tidak membuat bind mount khusus untuk `/home`**, sehingga tidak ada target unmount `/home`.
-
-Periksa keluaran launcher stop untuk melihat sisa mount. Jika masih ada mount di bawah direktori rootfs, periksa proses yang masih menggunakan mount tersebut sebelum mencoba melepasnya kembali.
+Periksa output launcher stop untuk memastikan tidak ada mount yang tertinggal di bawah direktori rootfs.
 
 ## Troubleshooting
 
 ### `Permission denied`
 
-Pastikan file launcher memiliki izin eksekusi:
+Pastikan launcher executable:
 
 ```sh
 chmod +x ./*_start_distro.sh ./*_stop_distro.sh
 ```
 
-Pastikan juga perintah dijalankan dengan akses root sesuai metode yang dipilih.
+Pastikan juga launcher dijalankan dengan akses root sesuai metode yang dipilih.
 
 ### `Native su not found`
 
-Periksa nilai `SU` pada launcher Native `su`. Path harus menunjuk ke executable native `su` yang dapat digunakan untuk memperoleh akses root.
+Periksa variabel `SU` pada launcher Native `su`. Pastikan path menunjuk ke executable native `su` yang valid.
 
 ### `BusyBox not found`
 
-Periksa nilai `BB` dan pastikan file BusyBox tersedia serta executable:
+Periksa variabel `BB` dan pastikan file BusyBox tersedia serta executable:
 
 ```sh
 ls -l /path/to/busybox
@@ -334,59 +409,58 @@ ls -l /path/to/busybox
 
 ### `rootfs not found`
 
-Periksa `ROOTFSPATH`. Nilainya harus menunjuk ke direktori rootfs hasil ekstraksi, bukan ke file arsip.
+Periksa `ROOTFSPATH`. Nilainya harus menunjuk ke direktori rootfs hasil ekstraksi, bukan file arsip.
 
 ### `Bash not found`
 
-Launcher memerlukan executable Bash di:
+Launcher memerlukan Bash di:
 
 ```text
 ROOTFSPATH/bin/bash
 ```
 
-Pastikan rootfs yang diekstrak memiliki Bash.
+Pastikan Bash tersedia di dalam rootfs.
 
 ### `User does not exist`
 
-Periksa akun di dalam rootfs:
+Periksa akun:
 
 ```sh
 getent passwd custom-user
 ```
 
-Jika belum ada, buat akun terlebih dahulu.
+Buat akun terlebih dahulu jika belum tersedia.
 
 ### `'su' not found inside rootfs`
 
-Untuk masuk menggunakan akun non-root, rootfs harus menyediakan `su` di `/bin/su` atau `/usr/bin/su`. Instal paket yang menyediakan utilitas `su` sesuai distribusi yang digunakan.
-
-### `Login shell is missing or not executable`
-
-Periksa field login shell pada `/etc/passwd`. Pastikan file tersebut tersedia dan executable di dalam rootfs.
+Login sebagai user non-root memerlukan `su` di `/bin/su` atau `/usr/bin/su` dalam rootfs. Pastikan paket penyedia utilitas `su` terpasang.
 
 ### `Mount failed`
 
-Periksa akses root, dukungan applet `mount` pada BusyBox, dan kondisi mount point. Jangan menjalankan beberapa launcher start secara bersamaan untuk rootfs yang sama.
+Periksa akses root, applet `mount` pada BusyBox, dan status mount point. Jangan menjalankan beberapa launcher start secara bersamaan untuk rootfs yang sama.
 
 ### `set: unknown option`
 
-Gunakan launcher sesuai interpreter-nya:
+Jalankan launcher dengan interpreter yang sesuai:
 
 - Native `su`: `/system/bin/sh`.
 - Termux + `tsu`: Bash Termux.
 
 Jangan menjalankan script Bash menggunakan `/system/bin/sh`.
 
-## Batasan
+### Mount masih tersisa setelah stop
 
-- CHROOT menggunakan kernel Android host; CHROOT tidak menyediakan kernel Linux independen.
-- CHROOT bukan pengganti virtual machine dan bukan batas keamanan yang kuat terhadap proses root.
-- Rootfs harus kompatibel dengan arsitektur dan ABI perangkat.
-- Fitur Linux tertentu bergantung pada konfigurasi kernel Android dan permission yang tersedia.
+Pastikan tidak ada proses yang masih menggunakan direktori rootfs. Periksa daftar mount yang ditampilkan launcher stop sebelum melakukan tindakan lanjutan.
+
+## Catatan
+
+- CHROOT menggunakan kernel Android host; tidak menjalankan kernel Linux independen.
+- Rootfs harus sesuai dengan arsitektur dan ABI perangkat.
+- CHROOT bukan virtual machine dan bukan batas keamanan yang kuat terhadap proses dengan hak root.
 - Mount yang dibuat launcher bersifat runtime dan perlu disiapkan kembali setelah reboot.
-- Launcher hanya menyiapkan mount yang tercantum di dalam script. Mount tambahan harus dikelola secara terpisah.
-- Jangan menjalankan launcher stop ketika masih ada proses yang aktif menggunakan mount rootfs.
+- Launcher hanya mengelola mount point yang didefinisikan di dalam script.
+- Selalu keluar dari CHROOT sebelum menjalankan launcher stop.
 
 ## Lisensi
 
-Proyek ini didistribusikan di bawah **MIT License**. Lihat file [`LICENSE`](LICENSE) untuk teks lisensi lengkap.
+Proyek ini menggunakan **MIT License**. Lihat file [`LICENSE`](LICENSE).
