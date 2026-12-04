@@ -461,6 +461,10 @@ Pastikan tidak ada proses yang masih menggunakan direktori rootfs. Periksa dafta
 - Launcher hanya mengelola mount point yang didefinisikan di dalam script.
 - Selalu keluar dari CHROOT sebelum menjalankan launcher stop.
 
+## DISTROLIST
+
+Lihat File [`DISTROLIST`](DISTROLIST)
+
 ## Lisensi
 
 Proyek ini menggunakan **MIT License**. Lihat file [`LICENSE`](LICENSE).
