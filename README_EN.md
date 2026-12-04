@@ -461,6 +461,10 @@ Make sure no process is still using the rootfs directory. Check the remaining mo
 - The launchers only manage the mount points defined in their scripts.
 - Always exit CHROOT before running the stop launcher.
 
+## CREATE PROMPT
+
+WEB: [`CREATE CUSTOM PROMPT`](https://faaramadhann.github.io/CHROOT-on-ANDROID/index.html)
+
 ## DISTROLIST
 
 See [`DISTROLIST`](DISTROLIST_EN).
