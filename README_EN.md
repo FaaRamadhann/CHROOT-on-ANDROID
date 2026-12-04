@@ -461,6 +461,10 @@ Make sure no process is still using the rootfs directory. Check the remaining mo
 - The launchers only manage the mount points defined in their scripts.
 - Always exit CHROOT before running the stop launcher.
 
+## DISTROLIST
+
+See [`DISTROLIST`](DISTROLIST_EN).
+
 ## License
 
 This project is distributed under the **MIT License**. See [`LICENSE`](LICENSE).
