@@ -1,8 +1,16 @@
 #!/data/data/com.termux/files/usr/bin/bash
 
+# ============================================================
+# PATHS CONFIGURATION
+# ============================================================
+
 ROOTFSNAME="rootfs-name"
 ROOTFSPATH="/data/data/com.termux/files/home/{rootfs}"
 BB="/data/data/com.termux/files/usr/bin/busybox"
+
+# ============================================================
+# VALIDATION
+# ============================================================
 
 if [ "$(id -u)" -ne 0 ]; then
     echo "[INFO] Requesting root..."
@@ -13,6 +21,10 @@ if [ ! -d "$ROOTFSPATH" ]; then
     echo "[ERROR] $ROOTFSNAME rootfs not found: $ROOTFSPATH"
     exit 1
 fi
+
+# ============================================================
+# UNMOUNTING
+# ============================================================
 
 echo "[INFO] Unmounting $ROOTFSNAME..."
 
