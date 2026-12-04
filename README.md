@@ -463,7 +463,7 @@ Pastikan tidak ada proses yang masih menggunakan direktori rootfs. Periksa dafta
 
 ## DISTROLIST
 
-Lihat File [`DISTROLIST`](DISTROLIST)
+Lihat File [`DISTROLIST`](DISTROLIST).
 
 ## Lisensi
 
