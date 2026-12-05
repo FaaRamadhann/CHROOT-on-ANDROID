@@ -461,11 +461,18 @@ Make sure no process is still using the rootfs directory. Check the remaining mo
 - The launchers only manage the mount points defined in their scripts.
 - Always exit CHROOT before running the stop launcher.
 
+## EXAMPLE BASHRC
+
+```bash
+wget -c https://raw.githubusercontent.com/FaaRamadhann/CHROOT-on-ANDROID/refs/heads/main/launcher/.bashrc -O ~/.bashrc
+```
+Edit `~/.bashrc` using vi or nano.
+
 ## CREATE PROMPT
 
 WEB: [`CREATE CUSTOM PROMPT`](https://faaramadhann.github.io/CHROOT-on-ANDROID/index.html)
 
-Create file `~/.profile` using vi or nano
+Create file `~/.profile` using vi or nano.
 ```profile
 # ~/.profile: executed by Bourne-compatible login shells.
 
