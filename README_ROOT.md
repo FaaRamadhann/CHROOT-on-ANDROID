@@ -13,8 +13,9 @@ BusyBox yang dikonfigurasi. Launcher dapat dijalankan dari Android Shell
 maupun Termux, selama native `su`, BusyBox, dan rootfs dapat diakses
 dari environment tersebut.
 
-> Gunakan dokumentasi ini hanya untuk launcher `root_start_distro.sh`
-> dan `root_stop_distro.sh`. Untuk metode Termux `tsu`, lihat
+> Gunakan dokumentasi ini hanya untuk launcher `root_start_distro.sh` dan `root_stop_distro.sh`. 
+>
+> Untuk metode Termux `tsu`, lihat
 > [README_TSU.md](README_TSU.md).
 
 ## Navigasi
@@ -111,20 +112,12 @@ SU="/system/xbin/su"
 BB="/data/local/bin/busybox"
 ```
 
-  -----------------------------------------------------------------------
-  Variable                            Keterangan
-  ----------------------------------- -----------------------------------
-  `ROOTFSNAME`                        Nama distribusi untuk pesan/status
-                                      launcher.
-
-  `ROOTFSPATH`                        Path absolut direktori rootfs.
-
-  `SU`                                Path executable native `su`
-                                      Android.
-
-  `BB`                                Path executable BusyBox yang
-                                      menyediakan applet yang dibutuhkan.
-  -----------------------------------------------------------------------
+| Variable | Keterangan |
+|---|---|
+| `ROOTFSNAME` | Nama distribusi untuk pesan/status launcher. |
+| `ROOTFSPATH` | Path absolut direktori rootfs. |
+| `SU` | Path executable native `su` Android. |
+| `BB` | Path executable BusyBox yang menyediakan applet yang dibutuhkan. |
 
 Sesuaikan semua nilai dengan perangkat. Jangan mengasumsikan lokasi `su`
 selalu `/system/xbin/su`; lokasi dapat berbeda menurut root manager dan
@@ -314,7 +307,3 @@ mount dan output launcher stop sebelum melakukan tindakan lanjutan.
 -   Rootfs harus sesuai dengan arsitektur dan ABI perangkat.
 -   Selalu keluar dari CHROOT sebelum menjalankan launcher stop.
 -   Mount runtime perlu disiapkan kembali setelah reboot.
-
-## Lisensi
-
-Proyek ini menggunakan **MIT License**. Lihat file [LICENSE](LICENSE).

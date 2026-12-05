@@ -16,14 +16,10 @@ Linux baru. Seluruh proses tetap menggunakan kernel Android host.
 
 Repository ini menyediakan dua metode launcher untuk menjalankan CHROOT:
 
-  ----------------------------------------------------------------------------------------
-  Method            Root access       Environment       Dokumentasi
-  ----------------- ----------------- ----------------- ----------------------------------
-  Native `su`       Native Android    Android Shell     [README_ROOT.md](README_ROOT.md)
-                    `su`              atau Termux       
-
-  Termux `tsu`      `tsu` dari Termux Termux            [README_TSU.md](README_TSU.md)
-  ----------------------------------------------------------------------------------------
+| Method | Root access | Environment | Dokumentasi |
+|---|---|---|---|
+| Native `su` | Native Android `su` | Android Shell atau Termux | [README_ROOT.md](README_ROOT.md) |
+| Termux `tsu` | `tsu` dari Termux | Termux | [README_TSU.md](README_TSU.md) |
 
 Pilih salah satu metode sesuai environment dan kebutuhan. Kedua metode
 menjalankan CHROOT dan rootfs yang sama; perbedaannya terletak pada

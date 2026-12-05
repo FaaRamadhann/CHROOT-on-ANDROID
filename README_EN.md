@@ -16,14 +16,10 @@ Linux kernel. All processes continue to use the Android host kernel.
 
 This repository provides two launcher methods for running CHROOT:
 
-  ----------------------------------------------------------------------------------------------
-  Method            Root access       Environment       Documentation
-  ----------------- ----------------- ----------------- ----------------------------------------
-  Native `su`       Native Android    Android Shell or  [README_ROOT_EN.md](README_ROOT_EN.md)
-                    `su`              Termux            
-
-  Termux `tsu`      `tsu` from Termux Termux            [README_TSU_EN.md](README_TSU_EN.md)
-  ----------------------------------------------------------------------------------------------
+| Method | Root access | Environment | Documentation |
+|---|---|---|---|
+| Native `su` | Native Android `su` | Android Shell or Termux | [README_ROOT_EN.md](README_ROOT_EN.md) |
+| Termux `tsu` | `tsu` from Termux | Termux | [README_TSU_EN.md](README_TSU_EN.md) |
 
 Choose one method according to your environment and requirements. Both
 methods run the same CHROOT environment and rootfs; they differ in their

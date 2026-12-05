@@ -13,8 +13,9 @@ configured BusyBox binary. The launcher can be run from Android Shell or
 Termux, provided that native `su`, BusyBox, and the rootfs are
 accessible from that environment.
 
-> Use this guide only for `root_start_distro.sh` and
-> `root_stop_distro.sh`. For the Termux `tsu` method, see
+> Use this guide only for `root_start_distro.sh` and  `root_stop_distro.sh`.  
+>
+> For the Termux `tsu` method, see  
 > [README_TSU_EN.md](README_TSU_EN.md).
 
 ## Navigation
@@ -113,21 +114,12 @@ SU="/system/xbin/su"
 BB="/data/local/bin/busybox"
 ```
 
-  -----------------------------------------------------------------------
-  Variable                            Description
-  ----------------------------------- -----------------------------------
-  `ROOTFSNAME`                        Distribution name used in launcher
-                                      messages/status.
-
-  `ROOTFSPATH`                        Absolute path to the rootfs
-                                      directory.
-
-  `SU`                                Path to the native Android `su`
-                                      executable.
-
-  `BB`                                Path to the BusyBox executable
-                                      providing the required applets.
-  -----------------------------------------------------------------------
+| Variable | Description |
+|---|---|
+| `ROOTFSNAME` | Distribution name used in launcher messages/status. |
+| `ROOTFSPATH` | Absolute path to the rootfs directory. |
+| `SU` | Path to the native Android `su` executable. |
+| `BB` | Path to the BusyBox executable providing the required applets. |
 
 Adjust all values for your device. Do not assume that `su` is always
 located at `/system/xbin/su`; its location may vary by root manager and
@@ -315,8 +307,3 @@ and stop launcher output before taking further action.
 -   The rootfs must match the device architecture and ABI.
 -   Always exit CHROOT before running the stop launcher.
 -   Runtime mounts must be prepared again after a reboot.
-
-## License
-
-This project is licensed under the **MIT License**. See
-[LICENSE](LICENSE).

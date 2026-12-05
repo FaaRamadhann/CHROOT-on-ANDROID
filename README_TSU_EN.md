@@ -11,8 +11,9 @@ obtain root access.
 This method uses Termux Bash and Termux BusyBox. All launcher management
 is performed from the Termux environment.
 
-> Use this guide only for `tsu_start_distro.sh` and
-> `tsu_stop_distro.sh`. For the Native Android `su` method, see
+> Use this guide only for `tsu_start_distro.sh` and `tsu_stop_distro.sh`.
+>
+> For the Native Android `su` method, see
 > [README_ROOT_EN.md](README_ROOT_EN.md).
 
 ## Navigation
@@ -116,11 +117,11 @@ ROOTFSPATH="/data/data/com.termux/files/home/debian"
 BB="/data/data/com.termux/files/usr/bin/busybox"
 ```
 
-  Variable       Description
-  -------------- -----------------------------------------------------
-  `ROOTFSNAME`   Distribution name used in launcher messages/status.
-  `ROOTFSPATH`   Absolute path to the rootfs directory.
-  `BB`           Path to the Termux BusyBox executable.
+| Variable | Description |
+|---|---|
+| `ROOTFSNAME` | Distribution name used in launcher messages/status. |
+| `ROOTFSPATH` | Absolute path to the rootfs directory. |
+| `BB` | Path to the Termux BusyBox executable. |
 
 Adjust the paths to match the Termux installation on your device. Do not
 assume the Termux prefix is identical on every device.
@@ -296,8 +297,3 @@ and stop launcher output before taking further action.
 -   The rootfs must match the device architecture and ABI.
 -   Always exit CHROOT before running the stop launcher.
 -   Runtime mounts must be prepared again after a reboot.
-
-## License
-
-This project is licensed under the **MIT License**. See
-[LICENSE](LICENSE).

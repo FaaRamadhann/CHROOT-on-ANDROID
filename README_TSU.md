@@ -11,8 +11,9 @@ Termux** untuk memperoleh akses root.
 Metode ini menggunakan Bash Termux dan BusyBox Termux. Seluruh proses
 pengelolaan launcher dilakukan melalui environment Termux.
 
-> Gunakan dokumentasi ini hanya untuk `tsu_start_distro.sh` dan
-> `tsu_stop_distro.sh`. Untuk metode Native Android `su`, lihat
+> Gunakan dokumentasi ini hanya untuk `tsu_start_distro.sh` dan `tsu_stop_distro.sh`.
+>
+> Untuk metode Native Android `su`, lihat
 > [README_ROOT.md](README_ROOT.md).
 
 ## Navigasi
@@ -297,7 +298,3 @@ mount dan output launcher stop sebelum melakukan tindakan lanjutan.
 -   Rootfs harus sesuai dengan arsitektur dan ABI perangkat.
 -   Selalu keluar dari CHROOT sebelum menjalankan launcher stop.
 -   Mount runtime perlu disiapkan kembali setelah reboot.
-
-## Lisensi
-
-Proyek ini menggunakan **MIT License**. Lihat file [LICENSE](LICENSE).
