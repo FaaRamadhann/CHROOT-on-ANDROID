@@ -28,10 +28,21 @@ fi
 
 echo "[INFO] Unmounting $ROOTFSNAME..."
 
+is_mounted() {
+    awk -v path="$1" '
+        $2 == path {
+            found=1
+        }
+        END {
+            exit !found
+        }
+    ' /proc/mounts
+}
+
 unmount_path() {
     TARGET="$1"
 
-    if grep -Fq " $TARGET " /proc/mounts; then
+    if is_mounted "$TARGET"; then
         echo "[UNMOUNT] $TARGET"
 
         if "$BB" umount "$TARGET"; then
@@ -47,6 +58,23 @@ unmount_path() {
 # Unmount child mounts first
 unmount_path "$ROOTFSPATH/dev/shm"
 unmount_path "$ROOTFSPATH/dev/pts"
+
+# ============================================================
+# UNMOUNT EXTERNAL STORAGE
+# ============================================================
+
+echo
+echo "[INFO] Unmounting external storage..."
+
+"$BB" awk -v prefix="$ROOTFSPATH/storage/" '
+    index($2, prefix) == 1 {
+        print $2
+    }
+' /proc/mounts | while IFS= read -r TARGET; do
+    unmount_path "$TARGET"
+done
+
+# Shared Storage
 unmount_path "$ROOTFSPATH/sdcard"
 
 # Unmount main bind mounts

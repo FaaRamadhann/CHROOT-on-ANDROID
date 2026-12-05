@@ -140,7 +140,8 @@ mkdir -p \
     "$ROOTFSPATH/dev" \
     "$ROOTFSPATH/sys" \
     "$ROOTFSPATH/proc" \
-    "$ROOTFSPATH/sdcard"
+    "$ROOTFSPATH/sdcard" \
+    "$ROOTFSPATH/storage"
 
 # Bind Android /dev first
 mount_checked "$ROOTFSPATH/dev" \
@@ -169,6 +170,31 @@ if [ -d /sdcard ]; then
     mount_checked "$ROOTFSPATH/sdcard" \
         --bind /sdcard "$ROOTFSPATH/sdcard"
 fi
+
+# ============================================================
+# EXTERNAL STORAGE
+# ============================================================
+
+echo "[INFO] Mounting external storage..."
+
+for STORAGE in /storage/*; do
+    [ -d "$STORAGE" ] || continue
+
+    ID="${STORAGE##*/}"
+
+    case "$ID" in
+        emulated|self)
+            continue
+            ;;
+    esac
+
+    TARGET="$ROOTFSPATH/storage/$ID"
+
+    mkdir -p "$TARGET"
+
+    mount_checked "$TARGET" \
+        --bind "$STORAGE" "$TARGET"
+done
 
 # ============================================================
 # ENVIRONMENT
