@@ -474,8 +474,6 @@ if [ "$BASH" ]; then
     . ~/.bashrc
   fi
 fi
-
-cd ~
 ```
 or
 ```wget
