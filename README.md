@@ -117,6 +117,59 @@ Sesuaikan nilainya:
 
 Pastikan path `SU` dan `BB` benar serta dapat dieksekusi. Jangan menggunakan path BusyBox Termux jika launcher dijalankan dari environment yang tidak dapat mengaksesnya.
 
+
+## Mengubah Placeholder
+
+Sebelum menjalankan script, ubah placeholder pada file `*_start_distro.sh` dan `*_stop_distro.sh` sesuai dengan konfigurasi perangkat dan lokasi file yang digunakan.
+
+### 1. Mengubah `rootfs-name`
+
+Ubah `rootfs-name` menjadi nama rootfs yang digunakan.
+
+Contoh: `debian`
+
+```bash
+sed -i 's/rootfs-name/debian/g' *_start_distro.sh *_stop_distro.sh
+```
+
+### 2. Mengubah `rootfs-path`
+
+Ubah `rootfs-path` menjadi lokasi direktori rootfs.
+
+Contoh: `/data/local/chroot/debian`
+
+```bash
+sed -i 's|rootfs-path|/data/local/chroot/debian|g' *_start_distro.sh *_stop_distro.sh
+```
+
+### 3. Mengubah `busybox-path`
+
+Ubah `busybox-path` menjadi lokasi binary BusyBox.
+
+Contoh: `/data/local/bin/busybox`
+
+```bash
+sed -i 's|busybox-path|/data/local/bin/busybox|g' *_start_distro.sh *_stop_distro.sh
+```
+
+### 4. Mengubah `su` / `superuser`
+
+Ubah `superuser-path` menjadi lokasi binary `su` (Superuser) yang tersedia pada perangkat.
+
+Contoh: `/system/xbin/su`
+
+```bash
+sed -i 's|superuser-path|/system/xbin/su|g' *_start_distro.sh *_stop_distro.sh
+```
+
+### Catatan
+
+- Sesuaikan seluruh nama dan lokasi file dengan konfigurasi perangkat masing-masing.
+- Jalankan command dari direktori tempat file script berada.
+- Command menggunakan `sed -i`, sehingga perubahan diterapkan langsung pada file script.
+- Pastikan placeholder sudah diganti sebelum menjalankan script.
+
+
 #### Jalankan CHROOT
 
 Masuk sebagai `root`:

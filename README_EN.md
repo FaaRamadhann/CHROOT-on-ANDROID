@@ -198,6 +198,49 @@ Check the Termux BusyBox path:
 ls -l "$PREFIX/bin/busybox"
 ```
 
+
+## Rename Placeholder
+
+Before running the distro scripts, make sure to rename the placeholders in `*_start_distro.sh` and `*_stop_distro.sh` according to your environment.
+
+### 1. Edit `rootfs-name`
+
+Replace `rootfs-name` with your desired rootfs name.
+
+```bash
+sed -i 's/rootfs-name/debian/g' *_start_distro.sh *_stop_distro.sh
+```
+
+### 2. Edit `rootfs-path`
+
+Replace `rootfs-path` with the absolute path to your rootfs directory.
+
+```bash
+sed -i 's|rootfs-path|/data/local/chroot/debian|g' *_start_distro.sh *_stop_distro.sh
+```
+
+### 3. Edit `busybox-path`
+
+Replace `busybox-path` with the absolute path to your BusyBox binary.
+
+```bash
+sed -i 's|busybox-path|/data/local/bin/busybox|g' *_start_distro.sh *_stop_distro.sh
+```
+
+### 4. Edit `su` / `superuser`
+
+Replace `superuser-path` with the absolute path to your `su` binary.
+
+```bash
+sed -i 's|superuser-path|/system/xbin/su|g' *_start_distro.sh *_stop_distro.sh
+```
+
+**Note:**
+- Replace the example paths with the actual paths available on your device.
+- Run the commands from the directory containing the `*_start_distro.sh` and `*_stop_distro.sh` scripts.
+- These commands modify the scripts directly using `sed -i`.
+
+
 #### Start CHROOT
 
 Enter the Termux root shell:
