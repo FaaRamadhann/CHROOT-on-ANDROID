@@ -238,10 +238,10 @@ Urutan penggunaan yang disarankan:
 2.  Keluar dari shell CHROOT menggunakan `exit`.
 3.  Jalankan launcher stop sesuai metode yang digunakan.
 
-  Method         Perintah stop
-  -------------- -------------------------
-  Native `su`    `./root_stop_distro.sh`
-  Termux `tsu`   `./tsu_stop_distro.sh`
+| Method | Perintah stop |
+|---|---|
+| Native `su` | `./root_stop_distro.sh` |
+| Termux `tsu` | `./tsu_stop_distro.sh` |
 
 Launcher stop melepas mount yang dibuat oleh launcher, dengan child
 mount dilepas lebih dahulu. Urutan aktual mengikuti implementasi
@@ -321,6 +321,23 @@ tindakan lanjutan.
 -   Selalu keluar dari CHROOT sebelum menjalankan launcher stop.
 -   Gunakan satu metode launcher secara konsisten untuk satu sesi
     CHROOT.
+
+
+### DNS Resolution Failed
+
+Jika muncul error `Temporary failure resolving`, atur DNS secara manual di dalam CHROOT:
+
+```bash
+rm -f /etc/resolv.conf
+
+cat > /etc/resolv.conf <<'EOF'
+nameserver 1.1.1.1
+nameserver 8.8.8.8
+EOF
+
+apt-get update
+```
+
 
 ## Contoh Bashrc
 

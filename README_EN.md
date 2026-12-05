@@ -238,10 +238,10 @@ Recommended shutdown sequence:
 2.  Exit the CHROOT shell using `exit`.
 3.  Run the stop launcher for the selected method.
 
-  Method         Stop command
-  -------------- -------------------------
-  Native `su`    `./root_stop_distro.sh`
-  Termux `tsu`   `./tsu_stop_distro.sh`
+| Method | Stop command |
+|---|---|
+| Native `su` | `./root_stop_distro.sh` |
+| Termux `tsu` | `./tsu_stop_distro.sh` |
 
 The stop launcher unmounts mount points created by the launcher, with
 child mounts removed first. The actual order follows the launcher
@@ -318,6 +318,23 @@ mount list printed by the stop launcher before taking further action.
 -   The launcher only manages mount points defined in its script.
 -   Always exit CHROOT before running the stop launcher.
 -   Use one launcher method consistently during a CHROOT session.
+
+
+### DNS Resolution Failed
+
+If you encounter `Temporary failure resolving`, manually configure DNS inside CHROOT:
+
+```bash
+rm -f /etc/resolv.conf
+
+cat > /etc/resolv.conf <<'EOF'
+nameserver 1.1.1.1
+nameserver 8.8.8.8
+EOF
+
+apt-get update
+```
+
 
 ## Bashrc Example
 
