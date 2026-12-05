@@ -465,6 +465,21 @@ Pastikan tidak ada proses yang masih menggunakan direktori rootfs. Periksa dafta
 
 WEB: [`BUAT PROMPT CUSTOM`](https://faaramadhann.github.io/CHROOT-on-ANDROID/index.html)
 
+Buat file `~/.profile` memakai vi atau nano
+```profile
+# ~/.profile: executed by Bourne-compatible login shells.
+
+if [ "$BASH" ]; then
+  if [ -f ~/.bashrc ]; then
+    . ~/.bashrc
+  fi
+fi
+```
+atau
+```wget
+wget -c https://raw.githubusercontent.com/FaaRamadhann/CHROOT-on-ANDROID/refs/heads/main/launcher/.profile -O ~/.profile
+```
+
 ## DISTROLIST
 
 Lihat File [`DISTROLIST`](DISTROLIST).
