@@ -465,6 +465,21 @@ Make sure no process is still using the rootfs directory. Check the remaining mo
 
 WEB: [`CREATE CUSTOM PROMPT`](https://faaramadhann.github.io/CHROOT-on-ANDROID/index.html)
 
+Create file `~/.profile` using vi or nano
+```profile
+# ~/.profile: executed by Bourne-compatible login shells.
+
+if [ "$BASH" ]; then
+  if [ -f ~/.bashrc ]; then
+    . ~/.bashrc
+  fi
+fi
+```
+or
+```wget
+wget -c https://raw.githubusercontent.com/FaaRamadhann/CHROOT-on-ANDROID/refs/heads/main/launcher/.profile -O ~/.profile
+```
+
 ## DISTROLIST
 
 See [`DISTROLIST`](DISTROLIST_EN).
