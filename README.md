@@ -146,7 +146,12 @@ sed -i 's|rootfs-path|/data/local/chroot/debian|g' *_start_distro.sh *_stop_dist
 
 Ubah `busybox-path` menjadi lokasi binary BusyBox.
 
-Contoh: `/data/local/bin/busybox`
+Cek PATH `busybox`.
+```bash
+command -v busybox
+```
+
+Contoh: `/data/local/bin/busybox`.
 
 ```bash
 sed -i 's|busybox-path|/data/local/bin/busybox|g' *_start_distro.sh *_stop_distro.sh
@@ -156,7 +161,12 @@ sed -i 's|busybox-path|/data/local/bin/busybox|g' *_start_distro.sh *_stop_distr
 
 Ubah `superuser-path` menjadi lokasi binary `su` (Superuser) yang tersedia pada perangkat.
 
-Contoh: `/system/xbin/su`
+Cek PATH `su ` (Superuser).
+```bash
+command -v su
+```
+
+Contoh: `/system/xbin/su`.
 
 ```bash
 sed -i 's|superuser-path|/system/xbin/su|g' *_start_distro.sh *_stop_distro.sh

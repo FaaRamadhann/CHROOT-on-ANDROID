@@ -223,6 +223,13 @@ sed -i 's|rootfs-path|/data/local/chroot/debian|g' *_start_distro.sh *_stop_dist
 
 Replace `busybox-path` with the absolute path to your BusyBox binary.
 
+Check `busybox` PATH.
+```bash
+command -v busybox
+```
+
+Example: `/data/local/bin/busybox`.
+
 ```bash
 sed -i 's|busybox-path|/data/local/bin/busybox|g' *_start_distro.sh *_stop_distro.sh
 ```
@@ -230,6 +237,13 @@ sed -i 's|busybox-path|/data/local/bin/busybox|g' *_start_distro.sh *_stop_distr
 ### 4. Edit `su` / `superuser`
 
 Replace `superuser-path` with the absolute path to your `su` binary.
+
+Check `su` (Superuser) PATH.
+```bash
+command -v su
+```
+
+Example: `/system/xbin/su`.
 
 ```bash
 sed -i 's|superuser-path|/system/xbin/su|g' *_start_distro.sh *_stop_distro.sh
