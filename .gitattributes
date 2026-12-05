@@ -1,0 +1,9 @@
+# ATTRIBUTES
+* text=auto eol=lf
+*.sh text eol=lf
+.bashrc text eol=lf
+.profile text eol=lf
+*.gitignore text eol=lf
+*.md text eol=lf
+*.gitattributes text eol=lf
+*.html text eol=lf
