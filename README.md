@@ -161,7 +161,7 @@ sed -i 's|busybox-path|/data/local/bin/busybox|g' *_start_distro.sh *_stop_distr
 
 Ubah `superuser-path` menjadi lokasi binary `su` (Superuser) yang tersedia pada perangkat.
 
-Cek PATH `su ` (Superuser).
+Cek PATH `su` (Superuser).
 ```bash
 command -v su
 ```
