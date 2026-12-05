@@ -1,5 +1,9 @@
 #!/system/bin/sh
 
+# ============================================================
+# CONFIGURATION
+# ============================================================
+
 ROOTFSNAME="rootfs-name"
 ROOTFSPATH="rootfs-path"
 
@@ -70,14 +74,16 @@ unmount_path() {
     fi
 }
 
-# Unmount child mounts first
+# ============================================================
+# START UNMOUNTING
+# ============================================================
+
+# UNMOUNT CHILD MOUNTS FIRTS
+echo "[INFO] Unmounting $ROOTFSNAME..."
 unmount_path "$ROOTFSPATH/dev/shm"
 unmount_path "$ROOTFSPATH/dev/pts"
 
-# ============================================================
 # UNMOUNT EXTERNAL STORAGE
-# ============================================================
-
 echo
 echo "[INFO] Unmounting external storage..."
 
@@ -89,13 +95,21 @@ echo "[INFO] Unmounting external storage..."
     unmount_path "$TARGET"
 done
 
-# Shared Storage
+# UNMOUNT SDCARD
+echo
+echo "[INFO] Unmounting sdcard..."
 unmount_path "$ROOTFSPATH/sdcard"
 
-# Unmount main bind mounts
+# UNMOUNT MAIN BIND MOUNTS
+echo
+echo "[INFO] Unmounting system mounts..."
 unmount_path "$ROOTFSPATH/proc"
 unmount_path "$ROOTFSPATH/sys"
 unmount_path "$ROOTFSPATH/dev"
+
+# ============================================================
+# VERIFICATION
+# ============================================================
 
 echo
 echo "=== Remaining $ROOTFSNAME mounts ==="
@@ -103,3 +117,7 @@ echo "=== Remaining $ROOTFSNAME mounts ==="
 "$BB" grep -F "$ROOTFSPATH/" /proc/mounts || {
     echo "[OK] No remaining mounts"
 }
+
+# ============================================================
+# END SCRIPT
+# ============================================================
